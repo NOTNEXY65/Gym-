@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IronX Gym - Power. Strength. Cardio.</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS Reset & Variables */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        :root {
+            --bg-dark: #0b0b0b;
+            --bg-card: #141414;
+            --text-white: #ffffff;
+            --text-gray: #a0a0a0;
+            --accent-white: #ffffff;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        a {
+            text-color: inherit;
+            text-decoration: none;
+        }
+
+        /* Hero Section */
+        header {
+            position: relative;
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1920') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 2rem 5%;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-white);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-header {
+            border: 1px solid var(--text-white);
+            padding: 0.6rem 1.5rem;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            background: transparent;
+            color: var(--text-white);
+            transition: 0.3s;
+        }
+
+        .btn-header:hover {
+            background: var(--text-white);
+            color: var(--bg-dark);
+        }
+
+        .hero-content {
+            max-width: 600px;
+            margin-bottom: 10%;
+        }
+
+        .hero-content h1 {
+            font-size: 4.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 2rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .btn-main {
+            background: var(--text-white);
+            color: var(--bg-dark);
+            padding: 1rem 2rem;
+            border: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+        }
+
+        /* Features Section */
+        .features-section {
+            padding: 5rem 5%;
+            text-align: center;
+        }
+
+        .section-tag {
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            color: var(--text-gray);
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .features-section h2 {
+            font-size: 2.2rem;
+            max-width: 700px;
+            margin: 0 auto 4rem auto;
+            font-weight: 700;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            padding: 3rem 2rem;
+            text-align: left;
+            border-radius: 4px;
+        }
+
+        .feature-card i {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .feature-card p {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        /* Large Backdrop Text Overlay Section */
+        .backdrop-text-section {
+            position: relative;
+            padding: 4rem 0;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .backdrop-text {
+            font-size: 8rem;
+            font-weight: 800;
+            opacity: 0.05;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        /* Split Showcases (Functional, Cardio, Pilates) */
+        .showcase-container {
+            padding: 2rem 5%;
+        }
+
+        .showcase-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: var(--bg-card);
+            margin-bottom: 2rem;
+            align-items: center;
+        }
+
+        .showcase-text {
+            padding: 4rem;
+        }
+
+        .showcase-text .num {
+            font-size: 0.9rem;
+            color: var(--text-gray);
+            margin-bottom: 1rem;
+        }
+
+        .showcase-text h3 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .showcase-text p {
+            color: var(--text-gray);
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+
+        .showcase-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            min-height: 450px;
+        }
+
+        /* Coaches Section */
+        .coaches-section {
+            padding: 6rem 5%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .coaches-left h2 {
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            line-height: 1.2;
+        }
+
+        .coach-list-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid #222;
+        }
+
+        .coach-name {
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+
+        .coach-role {
+            color: var(--text-gray);
+            font-size: 0.85rem;
+            margin-left: 1rem;
+        }
+
+        .btn-arrow {
+            background: transparent;
+            border: 1px solid #444;
+            color: white;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+        }
+
+        .coaches-right img {
+            width: 100%;
+            max-width: 450px;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+        /* Stats Counter */
+        .stats-section {
+            display: flex;
+            justify-content: space-around;
+            padding: 4rem 5%;
+            border-top: 1px solid #1c1c1c;
+            border-bottom: 1px solid #1c1c1c;
+            text-align: center;
+        }
+
+        .stat-item h4 {
+            font-size: 3.5rem;
+            font-weight: 700;
+        }
+
+        .stat-item p {
+            color: var(--text-gray);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            margin-top: 0.5rem;
+        }
+
+        /* Gallery Carousel Lookalike */
+        .gallery-section {
+            padding: 6rem 5% 2rem 5%;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+        }
+
+        .gallery-item p {
+            margin-top: 1rem;
+            font-weight: 600;
+        }
+
+        /* CTA Become a member */
+        .cta-section {
+            padding: 8rem 5%;
+            text-align: center;
+            position: relative;
+        }
+
+        .cta-section h2 {
+            font-size: 6rem;
+            font-weight: 800;
+            position: relative;
+            z-index: 1;
+        }
+
+        .circle-btn {
+            width: 120px;
+            height: 120px;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: -40px auto 0 auto;
+            position: relative;
+            z-index: 2;
+            cursor: pointer;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        /* Footer */
+        footer {
+            background: #050505;
+            padding: 5rem 5% 2rem 5%;
+            border-top: 1px solid #111;
+        }
+
+        .footer-main {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-logo-side h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo-side p {
+            color: var(--text-gray);
+            margin-bottom: 2rem;
+            max-width: 300px;
+        }
+
+        .newsletter-form {
+            position: relative;
+            max-width: 350px;
+        }
+
+        .newsletter-form input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid #333;
+            padding: 0.8rem 0;
+            color: white;
+            margin-bottom: 1.5rem;
+            outline: none;
+        }
+
+        .btn-sub {
+            background: white;
+            color: black;
+            border: none;
+            padding: 0.8rem 2rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+        }
+
+        .footer-links h4, .footer-contacts h4 {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+        }
+
+        .footer-contacts p {
+            color: var(--text-gray);
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            border: 1px solid #222;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: 0.3s;
+        }
+
+        .social-icons a:hover {
+            background: white;
+            color: black;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 2rem;
+            border-top: 1px solid #111;
+            font-size: 0.8rem;
+            color: #555;
+        }
+
+        .footer-bottom-links a {
+            color: #555;
+            margin-left: 2rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .showcase-row, .coaches-section, .footer-main {
+                grid-template-columns: 1fr;
+            }
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+            .cta-section h2 {
+                font-size: 3.5rem;
+            }
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">IronX</div>
+            <ul class="nav-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Pages</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Shop</a></li>
+                <li><a href="#">Contacts</a></li>
+            </ul>
+            <button class="btn-header">Get In Touch</button>
+        </nav>
+
+        <div class="hero-content">
+            <h1>Power.<br>Strength.<br>Cardio.</h1>
+            <div class="hero-actions">
+                <button class="btn-main">Explore The Workout ➔</button>
+            </div>
+        </div>
+        <div></div> </header>
+
+    <section class="features-section">
+        <span class="section-tag">[ More Than A Gym ]</span>
+        <h2>Our space combines professional equipment, expert coaches, and a motivating atmosphere to help you train smarter, move better, and grow stronger—every day.</h2>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <i class="fa-solid fa-dumbbell"></i>
+                <h3>Professional Training</h3>
+                <p>Train with certified coaches who create structured programs based on your goals, fitness level, and progress.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fa-solid fa-gear"></i>
+                <h3>Modern Equipment</h3>
+                <p>Our gym is equipped with state-of-the-art machines and functional training areas that support strength and mobility.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fa-solid fa-heart-pulse"></i>
+                <h3>Motivating Environment</h3>
+                <p>Train in an energetic, clean, and supportive atmosphere that keeps you inspired and motivated.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="backdrop-text-section">
+        <div class="backdrop-text">where commitment meets results</div>
+    </div>
+
+    <section class="showcase-container">
+        <span class="section-tag" style="text-align: center; display:block; margin-bottom: 3rem;">More Than a Gym — A Space Built for Progress</span>
+        
+        <div class="showcase-row">
+            <div class="showcase-text">
+                <div class="num">01</div>
+                <h3>Functional Training</h3>
+                <p>A specialized space for functional training, mobility work, stretching, and recovery. Includes tools for cross-training, balance, and agility to help reduce injury risk and improve movement quality.</p>
+                <button class="btn-header">Explore More ➔</button>
+            </div>
+            <div class="showcase-img">
+                <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=800" alt="Functional Training">
+            </div>
+        </div>
+
+        <div class="showcase-row">
+            <div class="showcase-img">
+                <img src="https://images.unsplash.com/photo-1538797569733-62f444a141ef?q=80&w=800" alt="Cardio Area">
+            </div>
+            <div class="showcase-text">
+                <div class="num">02</div>
+                <h3>Cardio Area</h3>
+                <p>Boost your cardiovascular endurance with premium treadmills, ellipticals, and stationary bikes equipped with modern tracking tech.</p>
+                <button class="btn-header">Explore More ➔</button>
+            </div>
+        </div>
+
+        <div class="showcase-row">
+            <div class="showcase-text">
+                <div class="num">03</div>
+                <h3>Fitness & Pilates</h3>
+                <p>Improve flexibility, core strength, and mind-body awareness through tailored pilates sessions led by expert instructors.</p>
+                <button class="btn-header">Explore More ➔</button>
+            </div>
+            <div class="showcase-img">
+                <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=800" alt="Fitness & Pilates">
+            </div>
+        </div>
+    </section>
+
+    <section class="coaches-section">
+        <div class="coaches-left">
+            <span class="section-tag">[ Our Expert Coaches ]</span>
+            <h2>Our Expert Coaches Dedicated to Your Success</h2>
+            
+            <div class="coach-list">
+                <div class="coach-list-item">
+                    <div>
+                        <span class="coach-name">Matey Black</span>
+                        <span class="coach-role">• Head Coach</span>
+                    </div>
+                    <button class="btn-arrow">View Profile</button>
+                </div>
+                <div class="coach-list-item">
+                    <div>
+                        <span class="coach-name">Christian Grant</span>
+                        <span class="coach-role">• Personal Trainer</span>
+                    </div>
+                    <button class="btn-arrow">View Profile</button>
+                </div>
+                <div class="coach-list-item">
+                    <div>
+                        <span class="coach-name">Sandra Lee</span>
+                        <span class="coach-role">• Pilates Instructor</span>
+                    </div>
+                    <button class="btn-arrow">View Profile</button>
+                </div>
+                <div class="coach-list-item">
+                    <div>
+                        <span class="coach-name">Mary Petterson</span>
+                        <span class="coach-role">• Cardio Specialist</span>
+                    </div>
+                    <button class="btn-arrow">View Profile</button>
+                </div>
+            </div>
+        </div>
+        <div class="coaches-right">
+            <img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?q=80&w=600" alt="Featured Coach">
+        </div>
+    </section>
+
+    <section class="stats-section">
+        <div class="stat-item">
+            <h4>150+</h4>
+            <p>Healthy Clients</p>
+        </div>
+        <div class="stat-item">
+            <h4>34</h4>
+            <p>Certified Trainers</p>
+        </div>
+        <div class="stat-item">
+            <h4>240</h4>
+            <p>Square Meters Of Gym</p>
+        </div>
+    </section>
+
+    <section class="gallery-section">
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?q=80&w=500" alt="Gym">
+                <p>Gym Equipment</p>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=500" alt="Training">
+                <p>Group Training</p>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?q=80&w=500" alt="Machines">
+                <p>Exercise Machines</p>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=500" alt="Fitness">
+                <p>Cardio Track</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <h2>Become a Member</h2>
+        <div class="circle-btn">Read More</div>
+    </section>
+
+    <footer>
+        <div class="footer-main">
+            <div class="footer-logo-side">
+                <h3>IronX</h3>
+                <p>A Place Where Strength and Community Grow Together</p>
+                <div class="newsletter-form">
+                    <input type="email" placeholder="Your Email Address">
+                    <button class="btn-sub">Subscribe</button>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="#">Personal Training</a></li>
+                    <li><a href="#">Group Fitness Classes</a></li>
+                    <li><a href="#">Strength and Conditioning</a></li>
+                    <li><a href="#">Cardio Training</a></li>
+                    <li><a href="#">Functional Training</a></li>
+                    <li><a href="#">Wellness and Recovery</a></li>
+                </ul>
+            </div>
+            <div class="footer-contacts">
+                <h4>Contacts</h4>
+                <p>27 Division St, New York, NY 10002, USA</p>
+                <p>+1 800 123 456 789</p>
+                <p>synta@mail.com</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Copyright © 2026 IronX by WebGeniusLab. All Rights Reserved</p>
+            <div class="footer-bottom-links">
+                <a href="#">Terms of Use</a>
+                <a href="#">Privacy Policy</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
